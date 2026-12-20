@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Builder Studio — Live Split Editor</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <header class="studio-topbar">
+        <div class="brand-area">
+            <h1>Article Builder Studio</h1>
+            <span class="live-badge"><span class="pulse-dot"></span> LIVE SYNC</span>
+        </div>
+        <div class="export-actions">
+            <input type="file" id="importDraftInput" accept=".json,application/json" style="display: none;">
+            <button type="button" id="importDraftBtn" class="action-btn secondary">Load Draft (.json)</button>
+            <button type="button" id="exportDraftBtn" class="action-btn secondary">Save Draft (.json)</button>
+            <div class="toolbar-divider"></div>
+            <button type="button" id="previewLiveBtn" class="action-btn secondary">Open in New Tab</button>
+            <button type="button" id="downloadSingleBtn" class="action-btn secondary">Download index.html</button>
+            <button type="button" id="downloadZipBtn" class="action-btn primary">Download Project (.zip)</button>
+        </div>
+    </header>
+
+    <div class="studio-workspace">
+        <!-- LEFT PANE: EDITOR CONTROLS -->
+        <aside class="editor-pane">
+            <form id="generatorForm">
+                <h2>Target Destination</h2>
+                <div class="form-group">
+                    <label for="project_num">Project Sequence Extension Number (PROJECT_N):</label>
+                    <input type="text" id="project_num" value="1" required>
+                </div>
+
+                <h2>Header Configuration</h2>
+                <div class="form-group">
+                    <label for="title">Article Headline:</label>
+                    <input type="text" id="title" value="AI Next.js Fullstack SaaS Platform" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Short Sub-Description Line:</label>
+                    <textarea id="description" rows="3" required>A production-ready Software-as-a-Service architecture utilizing vector search embeddings, dynamic payment routing pipelines, and distributed edge execution environments.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags Container (Comma Separated):</label>
+                    <input type="text" id="tags" value="Frontend, Fullstack, AI/ML">
+                </div>
+
+                <div class="two-col-grid">
+                    <div class="form-group">
+                        <label for="author_name">Author Name:</label>
+                        <input type="text" id="author_name" value="Alex Forrester" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author_initials">Initials:</label>
+                        <input type="text" id="author_initials" value="AF" maxlength="3" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Publish Date Text:</label>
+                    <input type="text" id="date" value="Oct 24, 2026" required>
+                </div>
+
+                <h2>Sidebar Layout Controllers</h2>
+                <button type="button" id="toggleSimilarBtn">Show Similar Articles Module</button>
+                
+                <div id="similarArticlesPanel" style="display: none;">
+                    <label style="display: block; margin-bottom: 0.75rem;">Configure Links Panel Matrix:</label>
+                    <div id="similarLinksContainer"></div>
+                    <button type="button" id="addSimilarBtn">+ Add Reference Link</button>
+                </div>
+
+                <h2>Performance Framework Settings</h2>
+                <div class="form-group">
+                    <label for="perf_p1">Performance Analysis Text (Optional):</label>
+                    <textarea id="perf_p1" rows="3">Balancing computational processing weights vs visual refresh intervals across standard client screens yields high production performance scales.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="metrics_raw">Data Metric Columns Graph (Label:Percentage, ...):</label>
+                    <input type="text" id="metrics_raw" value="85ms Edge API: 85%, 240ms DB Sync: 40%, 12ms WebGL: 15%">
+                </div>
+
+                <h2>Dynamic Layout Sequence Content Blocks</h2>
+                <div id="blocksContainer"></div>
+
+                <h2>Footer Section Layout Controls</h2>
+                <div class="footer-control-bar">
+                    <select id="blockTypeSelect">
+                        <option value="paragraph">Paragraph Block Section</option>
+                        <option value="image">Image Wireframe Showcase Section</option>
+                        <option value="code">Pre-formatted Code Section</option>
+                        <option value="quote">Pull-Quote Typography Section</option>
+                    </select>
+                    <button type="button" id="addBlockBtn">+ Add Block</button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- RIGHT PANE: LIVE PREVIEW & REAL-TIME CODE -->
+        <main class="preview-pane">
+            <div class="preview-tabs">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-btn active" data-tab="visual">Live Visual Render</button>
+                    <button type="button" class="tab-btn" data-tab="html">index.html (Live Code)</button>
+                    <button type="button" class="tab-btn" data-tab="json">Draft JSON</button>
+                    <button type="button" class="tab-btn" data-tab="css">style.css</button>
+                    <button type="button" class="tab-btn" data-tab="js">script.js</button>
+                </div>
+                <div class="tab-utilities">
+                    <button type="button" id="copyCodeBtn" class="copy-btn" style="display: none;">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="preview-viewport">
+                <!-- Visual Iframe View -->
+                <div id="tab-visual" class="tab-panel active">
+                    <iframe id="livePreviewFrame" title="Live Article Preview"></iframe>
+                </div>
+
+                <!-- Live HTML Code View -->
+                <div id="tab-html" class="tab-panel">
+                    <pre><code id="liveHtmlCode"></code></pre>
+                </div>
+
+                <!-- Live Draft JSON View -->
+                <div id="tab-json" class="tab-panel">
+                    <pre><code id="liveJsonCode"></code></pre>
+                </div>
+
+                <!-- CSS Code View -->
+                <div id="tab-css" class="tab-panel">
+                    <pre><code id="liveCssCode"></code></pre>
+                </div>
+
+                <!-- JS Code View -->
+                <div id="tab-js" class="tab-panel">
+                    <pre><code id="liveJsCode"></code></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
