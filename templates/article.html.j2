@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    {% if standalone %}
+    <style>
+{{ inline_css | safe }}
+    </style>
+    {% else %}
+    <link rel="stylesheet" href="style.css">
+    {% endif %}
+</head>
+<body>
+    <header class="full-bleed-header">
+        <div class="header-inner-content">
+            <h1 class="article-title">{{ title }}</h1>
+            <p class="article-description">{{ description }}</p>
+            {% if tags and tags.length > 0 %}
+            <div class="description-tags-container">
+                {% for tag in tags %}
+                <span class="mono-tag-pill">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="article-meta">
+                <div class="author-avatar">{{ author_initials }}</div>
+                <div>
+                    <div class="author-name">{{ author_name }}</div>
+                    <div class="dates">Published {{ date }}</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="split-layout-container">
+        {% if similar_enabled and similar_links and similar_links.length > 0 %}
+        <aside class="sidebar-left-pane">
+            <div class="similar-articles-panel">
+                <h3>Similar Articles</h3>
+                <ul class="similar-links-list">
+                    {% for link in similar_links %}
+                    <li>
+                        <a href="{{ link.href }}" class="project-link-card">
+                            <span class="project-link-text">{{ link.title }}</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+        {% endif %}
+
+        <main class="main-content">
+            {% for block in blocks %}
+                {% if block.type == 'paragraph' %}
+                <section class="article-section">
+                    {% if block.heading %}<h2>{{ block.heading }}</h2>{% endif %}
+                    <p>{{ block.text }}</p>
+                </section>
+                {% elif block.type == 'image' %}
+                <figure class="article-feature-image">
+                    <div class="image-lens-placeholder">{{ block.placeholder }}</div>
+                    <figcaption>{{ block.caption }}</figcaption>
+                </figure>
+                {% elif block.type == 'code' %}
+                <section class="article-section">
+                    {% if block.heading %}<h2>{{ block.heading }}</h2>{% endif %}
+                    <div class="code-snippet-box">
+                        <pre>{{ block.code }}</pre>
+                    </div>
+                </section>
+                {% elif block.type == 'quote' %}
+                <blockquote class="mid-article-quote">
+                    "{{ block.text }}"
+                    <span class="quote-attribution">— {{ block.author }}</span>
+                </blockquote>
+                {% endif %}
+            {% endfor %}
+
+            {% if perf_p1 or (metrics and metrics.length > 0) %}
+            <section class="article-section" id="performance-metrics">
+                <h2>Performance &amp; Architecture Benchmarks</h2>
+                {% if perf_p1 %}<p>{{ perf_p1 }}</p>{% endif %}
+                {% if metrics and metrics.length > 0 %}
+                <div class="secondary-graph-lens">
+                    <div class="graph-bar-wireframe">
+                        {% for m in metrics %}
+                        <div class="wireframe-bar" style="width: {{ m.value }}; background: {{ m.color }};">
+                            <span>{{ m.label }} ({{ m.value }})</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </section>
+            {% endif %}
+        </main>
+    </div>
+
+    {% if standalone %}
+    <script>
+{{ inline_js | safe }}
+    </script>
+    {% else %}
+    <script src="script.js"></script>
+    {% endif %}
+</body>
+</html>
