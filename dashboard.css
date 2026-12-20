@@ -29,6 +29,7 @@ body { font-family: var(--font-sans); background-color: var(--bg-app); color: va
 .util-btn.danger:hover { background: #fee2e2; }
 h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.05em; margin-bottom: 0.45rem; color: var(--text-main); }
 p.subtitle { color: var(--text-muted); margin-bottom: 1.75rem; font-size: 0.9rem; }
+.helper-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: -0.75rem; margin-bottom: 1rem; }
 h2 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-top: 2.25rem; margin-bottom: 1.15rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border-base); }
 .form-group { margin-bottom: 1.35rem; display: flex; flex-direction: column; gap: 0.45rem; }
 label { font-size: 0.82rem; font-weight: 600; color: var(--text-main); }
@@ -42,12 +43,28 @@ button[type="submit"]:hover { background: var(--bg-accent-hover); }
 #toggleSimilarBtn:hover { background: var(--border-base); }
 #addSimilarBtn { background: var(--bg-accent); color: var(--text-white); padding: 0.45rem 0.9rem; margin-top: 0.5rem; }
 #similarArticlesPanel { border: 1px dashed var(--border-dashed); padding: 1.15rem; border-radius: var(--radius-md); background: var(--bg-app); margin-top: 0.5rem; }
-.block-card { border: 1px solid var(--border-base); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; background: var(--bg-surface); }
+
+/* Block Cards & Reorder Controls */
+.block-card { border: 1px solid var(--border-base); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; background: var(--bg-surface); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.block-card.dragging { opacity: 0.55; border: 1.5px dashed var(--bg-accent); }
+.block-card.drag-over { border-top: 3px solid var(--bg-accent); }
+.block-card-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; background: #f4f4f5; padding: 0.5rem 0.65rem; border-radius: 4px; }
+.block-title-group { display: flex; align-items: center; gap: 0.5rem; }
+.drag-handle { cursor: grab; color: var(--text-muted); font-weight: 800; font-size: 0.95rem; user-select: none; padding: 0 0.2rem; }
+.drag-handle:active { cursor: grabbing; }
 .block-card strong { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--text-muted); }
-.remove-block-btn, .similar-link-row .remove-btn { background: #fef2f2; color: #ef4444; border: 1px solid #fca5a5; padding: 0.3rem 0.65rem; font-size: 0.75rem; }
+.block-actions-group { display: flex; align-items: center; gap: 0.3rem; }
+.move-block-btn { background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border-base); padding: 0.28rem 0.55rem; font-size: 0.75rem; }
+.move-block-btn:hover:not(:disabled) { background: var(--border-base); }
+.move-block-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.remove-block-btn, .similar-link-row .remove-btn { background: #fef2f2; color: #ef4444; border: 1px solid #fca5a5; padding: 0.28rem 0.6rem; font-size: 0.75rem; }
+.remove-block-btn:hover, .similar-link-row .remove-btn:hover { background: #fee2e2; }
+
 .footer-control-bar { background: var(--bg-secondary); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-base); display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem; }
 #addBlockBtn { background: var(--bg-accent); color: var(--text-white); padding: 0.65rem 1.15rem; width: 100%; }
 .success-box { display: none; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; font-size: 0.85rem; font-weight: 500; }
+
+/* Right-Side Live Inspector & Viewport Switcher */
 .live-inspector-pane { flex: 1; display: flex; flex-direction: column; height: 100vh; background: #e4e4e7; overflow: hidden; }
 .inspector-toolbar { min-height: 50px; background: var(--bg-surface); border-bottom: 1px solid var(--border-base); padding: 0 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-shrink: 0; overflow-x: auto; }
 .toolbar-left { display: flex; align-items: center; gap: 0.75rem; height: 100%; }
